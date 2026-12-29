@@ -1221,12 +1221,16 @@
           <div class="mockup-stage">
             <div class="mockup-controls">
               <div class="mockup-label">
-                <span>VISTA PREVIA PC + IPHONE · Toca un perfil para ver cómo cambia tu Studio:</span>
+                <span style="color:var(--cyan);font-weight:700;" id="mk-auto-badge">● ROTANDO EN VIVO</span>
+                <span>· Ejemplos didácticos desde artistas globales hasta el under chileno:</span>
+                <button type="button" id="mk-auto-toggle" class="role-pill" style="padding:4px 10px;font-size:11px;">⏸ Pausar</button>
               </div>
               <div class="role-pills" role="tablist" aria-label="Selector de perfil visual">
-                <button type="button" class="role-pill active" data-mockup-role="artista">🎤 Artista Urbano</button>
+                <button type="button" class="role-pill active" data-mockup-role="crismj">🎤 Cris MJ</button>
+                <button type="button" class="role-pill" data-mockup-role="galee">👑 Galee Galee</button>
+                <button type="button" class="role-pill" data-mockup-role="eluney">🔥 eluneeeeeey (Under YT)</button>
                 <button type="button" class="role-pill" data-mockup-role="dj">🎧 DJ Guaracha</button>
-                <button type="button" class="role-pill" data-mockup-role="productor">🎛️ Productor / Beats</button>
+                <button type="button" class="role-pill" data-mockup-role="productor">🎛️ Productor CL</button>
               </div>
             </div>
 
@@ -1605,41 +1609,84 @@
         });
       })();
 
-      // Interactive PC + iPhone Mockup Switcher
+      // Interactive PC + iPhone Didactic Auto-Rotating Showcase (Escena Chilena)
+      const MOCKUP_ORDER = ['crismj', 'galee', 'eluney', 'dj', 'productor'];
       const MOCKUP_PRESETS = {
-        artista: {
+        crismj: {
           accent: '#e63946',
-          slug: 'kidd-zetta',
-          avatar: 'KZ',
-          name: 'Kidd Zetta',
-          handle: '@kiddzetta · Santiago, CL',
-          role: 'Artista Urbano · Santiago',
-          k1: ['Oyentes Spotify', '48.4K', '+18.4% este mes'],
-          k2: ['Streams Totales', '612K', '+42K últimos 7d'],
-          k3: ['Instagram', '19.2K', '+1.3K nuevos'],
-          bars: [42, 56, 51, 74, 86, 100],
-          listTitle: 'TOP TEMAS',
+          slug: 'cris-mj-demo',
+          avatar: 'CM',
+          name: 'Cris MJ (Ejemplo)',
+          handle: '@cris.mj · La Serena, CL · Nivel Global',
+          role: 'Artista Urbano · Escala Global',
+          k1: ['Oyentes Spotify', '28.4M', 'Top Global · Ejemplo'],
+          k2: ['Streams Hit #1', '1.4B+', 'Gata Only · Ref.'],
+          k3: ['YouTube + IG', '9.8M', 'Alcance internacional'],
+          bars: [58, 66, 74, 83, 92, 100],
+          listTitle: 'TOP TEMAS (REF.)',
           tracks: [
-            ['1. Nocturno 2026', '248K'],
-            ['2. Pasaje Sur', '194K'],
-            ['3. Sin Freno', '170K']
+            ['1. Gata Only', '1.4B+'],
+            ['2. Una Noche en Medellín', '960M+'],
+            ['3. Si No Es Contigo', '420M+']
           ],
-          phS1: ['48.4K', 'Oyentes/mes'],
-          phS2: ['612K', 'Streams'],
-          next: 'Estreno single + Videoclip · Viernes 20:00'
+          phS1: ['28.4M', 'Oyentes/mes'],
+          phS2: ['1.4B+', 'Top Hit'],
+          next: 'Tour Internacional + Estreno Álbum · Ejemplo didáctico'
+        },
+        galee: {
+          accent: '#f59e0b',
+          slug: 'galee-galee-demo',
+          avatar: 'GG',
+          name: 'Galee Galee (Ejemplo)',
+          handle: '@galeegalee_ · Pudahuel, CL · Leyenda',
+          role: 'Urbano Chileno · Catálogo Activo',
+          k1: ['Oyentes Spotify', '1.9M', 'Catálogo eterno · Ref.'],
+          k2: ['Streams Clásicos', '290M+', 'Spotify + YouTube'],
+          k3: ['Comunidad IG', '1.1M', 'Escena CL'],
+          bars: [64, 70, 68, 79, 88, 96],
+          listTitle: 'CLÁSICOS (REF.)',
+          tracks: [
+            ['1. Mami No Te Enamores', '128M+'],
+            ['2. Big Cut', '54M+'],
+            ['3. A Perriarla', '48M+']
+          ],
+          phS1: ['1.9M', 'Oyentes/mes'],
+          phS2: ['290M+', 'Catálogo'],
+          next: 'Referencia didáctica de catálogo y métricas consolidadas'
+        },
+        eluney: {
+          accent: '#ec4899',
+          slug: 'eluneeeeeey-demo',
+          avatar: 'EL',
+          name: 'eluneeeeeey (Ejemplo Under)',
+          handle: 'YouTube Under CL · Escena Emergente',
+          role: 'Artista Under · Crecimiento en YT',
+          k1: ['Vistas YouTube', '84.2K', '+34% último mes'],
+          k2: ['Clips & Temas', '18', 'Subiendo orgánico'],
+          k3: ['Suscriptores / IG', '6.4K', 'Base fiel under'],
+          bars: [24, 38, 49, 64, 82, 100],
+          listTitle: 'TOP YOUTUBE (REF.)',
+          tracks: [
+            ['1. Sesión Under #01 (YT)', '31.4K'],
+            ['2. Freestyle Nocturno', '24.8K'],
+            ['3. Nuevo Single 2026', '18.9K']
+          ],
+          phS1: ['84.2K', 'Vistas YT'],
+          phS2: ['+34%', 'Crecimiento'],
+          next: 'Estreno videoclip en YouTube · Ejemplo escena under'
         },
         dj: {
           accent: '#00f5d4',
-          slug: 'dj-krono',
+          slug: 'dj-guaracha-demo',
           avatar: 'DK',
-          name: 'DJ Krono',
-          handle: '@djkrono.cl · Viña del Mar, CL',
-          role: 'DJ Guaracha & Club · Viña',
+          name: 'DJ Guaracha CL (Ejemplo)',
+          handle: '@djguaracha.cl · Viña / Stgo',
+          role: 'DJ Guaracha & Club · Booking',
           k1: ['Plays en Sets', '134K', '+26.2% este mes'],
           k2: ['Fechas Cerradas', '14', 'Temporada 2026'],
           k3: ['Instagram', '24.8K', '+2.1K nuevos'],
           bars: [38, 62, 58, 80, 91, 100],
-          listTitle: 'TOP SETS',
+          listTitle: 'TOP SETS (REF.)',
           tracks: [
             ['1. Guaracha Session #09', '64K'],
             ['2. Afterclub Live Mix', '41K'],
@@ -1651,16 +1698,16 @@
         },
         productor: {
           accent: '#a855f7',
-          slug: 'vortex-beats',
+          slug: 'productor-cl-demo',
           avatar: 'VB',
-          name: 'Vortex Beats',
-          handle: '@vortex.prod · Concepción, CL',
+          name: 'Productor CL (Ejemplo)',
+          handle: '@productor.cl · Beats & Placements',
           role: 'Productor & Beatmaker',
           k1: ['Streams Placements', '1.4M', '+112K este mes'],
           k2: ['Beats Vendidos', '27', 'Últimos 30 días'],
           k3: ['Catálogo Activo', '68', 'Listos pa’ licencia'],
           bars: [48, 52, 68, 72, 88, 100],
-          listTitle: 'PLACEMENTS',
+          listTitle: 'PLACEMENTS (REF.)',
           tracks: [
             ['1. Modo Avión (Prod)', '680K'],
             ['2. 4AM en el Bloque', '430K'],
@@ -1672,9 +1719,15 @@
         }
       };
 
+      let mockupIdx = 0;
+      let autoRotate = true;
+      let autoTimer = null;
+
       function applyMockupRole(roleKey) {
         const p = MOCKUP_PRESETS[roleKey];
         if (!p) return;
+        mockupIdx = MOCKUP_ORDER.indexOf(roleKey);
+        if (mockupIdx < 0) mockupIdx = 0;
         document.documentElement.style.setProperty('--mockup-accent', p.accent);
         document.getElementById('mk-slug').textContent = p.slug;
         document.getElementById('mk-avatar').textContent = p.avatar;
@@ -1721,9 +1774,37 @@
         });
       }
 
+      function setAutoRotate(enabled) {
+        autoRotate = enabled;
+        clearInterval(autoTimer);
+        const toggleBtn = document.getElementById('mk-auto-toggle');
+        const badge = document.getElementById('mk-auto-badge');
+        if (autoRotate) {
+          toggleBtn.textContent = '⏸ Pausar';
+          badge.textContent = '● ROTANDO EN VIVO';
+          autoTimer = setInterval(() => {
+            mockupIdx = (mockupIdx + 1) % MOCKUP_ORDER.length;
+            applyMockupRole(MOCKUP_ORDER[mockupIdx]);
+          }, 4200);
+        } else {
+          toggleBtn.textContent = '▶ Auto';
+          badge.textContent = '● VISTA FIJA';
+        }
+      }
+
       document.querySelectorAll('[data-mockup-role]').forEach((btn) => {
-        btn.addEventListener('click', () => applyMockupRole(btn.getAttribute('data-mockup-role')));
+        btn.addEventListener('click', () => {
+          setAutoRotate(false);
+          applyMockupRole(btn.getAttribute('data-mockup-role'));
+        });
       });
+
+      document.getElementById('mk-auto-toggle').addEventListener('click', () => {
+        setAutoRotate(!autoRotate);
+      });
+
+      applyMockupRole('crismj');
+      setAutoRotate(true);
     </script>
   </body>
 </html>
