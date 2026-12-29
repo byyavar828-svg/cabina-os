@@ -1,0 +1,1729 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CABINA OS — Tu Studio Privado 24/7 para Artistas, DJs y Productores</title>
+    <meta
+      name="description"
+      content="Tu carrera musical ordenada en un solo Studio privado 24/7. Gráficos reales, historial diario, lanzamientos y Presskit con WhatsApp Booking para Artistas, DJs y Productores."
+    />
+    <meta property="og:title" content="CABINA OS — Tu Studio Privado 24/7" />
+    <meta
+      property="og:description"
+      content="App web privada con tu nombre, tus colores, gráficos interactivos y Presskit con Booking en el celular. Entrega en 24h."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#060608" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #060608;
+        --bg-elev: #0c0c11;
+        --surface: #111117;
+        --surface-2: #181822;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --text: #f4f4f6;
+        --muted: #a1a1aa;
+        --dim: #71717a;
+        --red: #e63946;
+        --red-hover: #f04451;
+        --cyan: #00f5d4;
+        --green: #22c55e;
+        --wa: #25d366;
+        --wa-dark: #16a34a;
+        --amber: #f59e0b;
+        --mockup-accent: #e63946;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Subtle studio grid backdrop */
+      .studio-bg {
+        background-image:
+          radial-gradient(circle at 50% -10%, rgba(230, 57, 70, 0.22), transparent 52%),
+          radial-gradient(circle at 85% 18%, rgba(0, 245, 212, 0.08), transparent 40%),
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      }
+
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Navbar */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(6, 6, 8, 0.84);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 13px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .logo-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--red), #9b1c26);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 18px rgba(230, 57, 70, 0.4);
+      }
+
+      .logo-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #fff;
+        animation: pulse-dot 2s infinite;
+      }
+
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.45;
+          transform: scale(0.8);
+        }
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 500;
+        padding: 8px 12px;
+        border-radius: 8px;
+        transition: color 0.16s ease, background 0.16s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 11px 19px;
+        border-radius: 11px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-2);
+        color: var(--text);
+        transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        background: #232330;
+        border-color: rgba(255, 255, 255, 0.28);
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: var(--red);
+        border-color: var(--red);
+        color: #fff;
+        box-shadow: 0 8px 28px rgba(230, 57, 70, 0.32);
+      }
+
+      .btn-primary:hover {
+        background: var(--red-hover);
+        border-color: var(--red-hover);
+        box-shadow: 0 12px 34px rgba(230, 57, 70, 0.44);
+      }
+
+      .btn-wa {
+        background: linear-gradient(135deg, #25d366, #16a34a);
+        border-color: rgba(37, 211, 102, 0.6);
+        color: #03150a;
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.28);
+      }
+
+      .btn-wa:hover {
+        background: linear-gradient(135deg, #2ce06f, #1ab353);
+        border-color: #4ade80;
+        color: #021108;
+        box-shadow: 0 14px 36px rgba(37, 211, 102, 0.4);
+      }
+
+      .btn-lg {
+        padding: 15px 26px;
+        font-size: 15.5px;
+        border-radius: 12px;
+      }
+
+      .btn-sm {
+        padding: 9px 15px;
+        font-size: 13px;
+        border-radius: 9px;
+      }
+
+      /* Eyebrow & Typography */
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        background: rgba(0, 245, 212, 0.08);
+        border: 1px solid rgba(0, 245, 212, 0.28);
+        padding: 6px 14px;
+        border-radius: 999px;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--cyan);
+        box-shadow: 0 0 10px var(--cyan);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 74px 0 46px;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(35px, 5.6vw, 66px);
+        line-height: 1.03;
+        letter-spacing: -0.035em;
+        max-width: 900px;
+        margin: 22px auto 18px;
+      }
+
+      .hero h1 .accent {
+        background: linear-gradient(95deg, #ff4d5a 0%, #e63946 48%, #ff8a65 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-sub {
+        font-size: clamp(15.5px, 1.9vw, 19px);
+        color: var(--muted);
+        max-width: 690px;
+        margin: 0 auto 30px;
+      }
+
+      .hero-cta {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .trust-strip {
+        margin: 26px auto 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px 22px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .trust-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .trust-item strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .trust-check {
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* PC + iPhone Visual Mockup Showcase */
+      .mockup-stage {
+        margin: 54px auto 0;
+        text-align: left;
+      }
+
+      .mockup-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
+      .mockup-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .role-pills {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .role-pill {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 8px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+
+      .role-pill:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+
+      .role-pill.active {
+        background: rgba(230, 57, 70, 0.16);
+        border-color: var(--mockup-accent);
+        color: #fff;
+        box-shadow: 0 0 20px rgba(230, 57, 70, 0.22);
+      }
+
+      .devices-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.72fr);
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      /* Desktop / MacBook Frame */
+      .mac-frame {
+        background: #0d0d13;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mac-topbar {
+        background: #14141d;
+        border-bottom: 1px solid var(--border);
+        padding: 11px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .win-dots {
+        display: flex;
+        gap: 7px;
+      }
+
+      .win-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+      }
+
+      .win-dots span:nth-child(1) { background: #ef4444; }
+      .win-dots span:nth-child(2) { background: #f59e0b; }
+      .win-dots span:nth-child(3) { background: #22c55e; }
+
+      .url-bar {
+        flex: 1;
+        max-width: 360px;
+        background: #09090d;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 4px 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        color: var(--muted);
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .url-bar span {
+        color: var(--green);
+      }
+
+      .mac-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        flex: 1;
+      }
+
+      .mk-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .mk-artist {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .mk-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--mockup-accent), #1e1e2e);
+        display: grid;
+        place-items: center;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: #fff;
+        box-shadow: 0 0 22px rgba(230, 57, 70, 0.35);
+      }
+
+      .mk-name {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+
+      .mk-handle {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+
+      .mk-live-pill {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.12);
+        border: 1px solid rgba(34, 197, 94, 0.35);
+        color: #86efac;
+      }
+
+      .mk-kpis {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .mk-kpi {
+        background: #14141d;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 13px;
+      }
+
+      .mk-kpi-label {
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .mk-kpi-val {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        margin-top: 3px;
+      }
+
+      .mk-kpi-delta {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--green);
+        margin-top: 2px;
+      }
+
+      .mk-charts-row {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 12px;
+        flex: 1;
+      }
+
+      .mk-panel {
+        background: #14141d;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .mk-panel-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .mk-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 9px;
+        height: 116px;
+        padding-top: 8px;
+      }
+
+      .mk-bar-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        height: 100%;
+        justify-content: flex-end;
+      }
+
+      .mk-bar {
+        width: 100%;
+        border-radius: 6px 6px 2px 2px;
+        background: linear-gradient(180deg, var(--mockup-accent), rgba(230, 57, 70, 0.25));
+        transition: height 0.35s ease;
+      }
+
+      .mk-bar-lbl {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        color: var(--dim);
+      }
+
+      .mk-tracks {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .mk-track {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 9px;
+        background: #0d0d14;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 12.5px;
+      }
+
+      .mk-track-name {
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .mk-track-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        color: var(--cyan);
+        flex-shrink: 0;
+      }
+
+      /* iPhone Frame */
+      .iphone-frame {
+        background: #0b0b10;
+        border: 3px solid #2a2a36;
+        border-radius: 36px;
+        padding: 12px;
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+
+      .iphone-notch {
+        width: 92px;
+        height: 22px;
+        border-radius: 999px;
+        background: #000;
+        margin: 0 auto 12px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 10px;
+      }
+
+      .iphone-cam {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #1d263b;
+        border: 1px solid #334155;
+      }
+
+      .iphone-screen {
+        background: #111118;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 14px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .ph-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        color: var(--cyan);
+        background: rgba(0, 245, 212, 0.08);
+        border: 1px solid rgba(0, 245, 212, 0.25);
+        padding: 4px 9px;
+        border-radius: 999px;
+        width: fit-content;
+      }
+
+      .ph-profile {
+        text-align: center;
+        padding: 6px 0;
+      }
+
+      .ph-avatar {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        margin: 0 auto 8px;
+        background: linear-gradient(135deg, var(--mockup-accent), #252538);
+        display: grid;
+        place-items: center;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .ph-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .ph-sub {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .ph-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .ph-stat {
+        background: #0a0a0f;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 9px;
+        text-align: center;
+      }
+
+      .ph-stat b {
+        display: block;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 16px;
+      }
+
+      .ph-stat span {
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+
+      .ph-wa-btn {
+        background: linear-gradient(135deg, #25d366, #16a34a);
+        color: #03150a;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 12.5px;
+        text-align: center;
+        padding: 10px 12px;
+        border-radius: 10px;
+      }
+
+      .ph-homebar {
+        width: 96px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.28);
+        margin: 10px auto 2px;
+      }
+
+      /* Sections */
+      section {
+        padding: 78px 0;
+      }
+
+      .sec-border {
+        border-top: 1px solid var(--border);
+      }
+
+      .sec-head {
+        text-align: center;
+        max-width: 740px;
+        margin: 0 auto 44px;
+      }
+
+      .sec-head h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(27px, 4vw, 44px);
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        margin-top: 14px;
+      }
+
+      .sec-head p {
+        color: var(--muted);
+        margin-top: 12px;
+        font-size: 15.5px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 26px;
+        min-width: 0;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .card:hover {
+        border-color: var(--border-strong);
+      }
+
+      /* Before vs After Comparison */
+      .compare-card {
+        border-radius: 20px;
+        padding: 28px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .compare-before {
+        background: linear-gradient(180deg, rgba(239, 68, 68, 0.08), var(--surface) 48%);
+        border: 1px solid rgba(239, 68, 68, 0.28);
+      }
+
+      .compare-after {
+        background: linear-gradient(180deg, rgba(0, 245, 212, 0.09), var(--surface) 48%);
+        border: 1px solid rgba(0, 245, 212, 0.36);
+        box-shadow: 0 20px 60px rgba(0, 245, 212, 0.07);
+      }
+
+      .compare-tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        padding: 5px 12px;
+        border-radius: 999px;
+        width: fit-content;
+      }
+
+      .tag-bad {
+        color: #fca5a5;
+        background: rgba(239, 68, 68, 0.14);
+        border: 1px solid rgba(239, 68, 68, 0.32);
+      }
+
+      .tag-good {
+        color: var(--cyan);
+        background: rgba(0, 245, 212, 0.12);
+        border: 1px solid rgba(0, 245, 212, 0.35);
+      }
+
+      .compare-card h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 23px;
+        line-height: 1.2;
+      }
+
+      .compare-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .compare-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        font-size: 14.5px;
+        color: #d4d4d8;
+      }
+
+      .compare-list li span.ic-bad {
+        color: #f87171;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .compare-list li span.ic-good {
+        color: var(--green);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Live Demo Frame */
+      .demo-frame-wrap {
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        background: var(--surface);
+        overflow: hidden;
+        box-shadow: 0 32px 96px rgba(0, 0, 0, 0.72);
+      }
+
+      .demo-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 18px;
+        background: #14141c;
+        border-bottom: 1px solid var(--border);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: var(--muted);
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .demo-iframe {
+        width: 100%;
+        height: 700px;
+        border: none;
+        display: block;
+        background: #070709;
+      }
+
+      /* Role Cards */
+      .role-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        background: var(--surface-2);
+        border: 1px solid var(--border-strong);
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        margin-bottom: 16px;
+      }
+
+      .card h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 21px;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+
+      .mini-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        font-size: 13.5px;
+        color: #d4d4d8;
+      }
+
+      .mini-list li::before {
+        content: '→ ';
+        color: var(--cyan);
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      /* Steps */
+      .step-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--red);
+        margin-bottom: 10px;
+        display: inline-block;
+      }
+
+      /* Pricing */
+      .card.featured {
+        border-color: var(--red);
+        background: linear-gradient(180deg, rgba(230, 57, 70, 0.14), var(--surface) 44%);
+        box-shadow: 0 24px 70px rgba(230, 57, 70, 0.14);
+        position: relative;
+      }
+
+      .price {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin: 14px 0 4px;
+      }
+
+      .price span {
+        font-size: 15px;
+        color: var(--muted);
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      .feat-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin: 20px 0 26px;
+        font-size: 14.5px;
+      }
+
+      .feat-list li::before {
+        content: '✓ ';
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      .pay-bar {
+        margin-top: 22px;
+        padding: 16px 20px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px 26px;
+        flex-wrap: wrap;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .pay-bar strong {
+        color: var(--text);
+      }
+
+      /* FAQ Accordion */
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 840px;
+        margin: 0 auto;
+      }
+
+      details.faq-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 22px;
+        transition: border-color 0.16s ease;
+      }
+
+      details.faq-item[open] {
+        border-color: var(--border-strong);
+      }
+
+      details.faq-item summary {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 16.5px;
+        font-weight: 700;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      details.faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.faq-item summary::after {
+        content: '+';
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 20px;
+        color: var(--cyan);
+        flex-shrink: 0;
+      }
+
+      details.faq-item[open] summary::after {
+        content: '−';
+      }
+
+      details.faq-item p {
+        color: var(--muted);
+        font-size: 14.5px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      /* Closing CTA */
+      .cta-box {
+        background: linear-gradient(135deg, rgba(230, 57, 70, 0.18), rgba(17, 17, 23, 0.96) 55%, rgba(0, 245, 212, 0.1));
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 24px;
+        padding: 48px 28px;
+        text-align: center;
+      }
+
+      .cta-box h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(26px, 4vw, 42px);
+        letter-spacing: -0.025em;
+        max-width: 720px;
+        margin: 14px auto 14px;
+      }
+
+      .cta-box p {
+        color: var(--muted);
+        max-width: 600px;
+        margin: 0 auto 26px;
+        font-size: 15.5px;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 32px 20px 84px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* Floating WhatsApp Button */
+      .wa-float {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 60;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #25d366, #16a34a);
+        color: #03150a;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 12px 34px rgba(37, 211, 102, 0.38);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .wa-float:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 40px rgba(37, 211, 102, 0.52);
+      }
+
+      @media (max-width: 960px) {
+        .devices-grid {
+          grid-template-columns: 1fr;
+        }
+        .iphone-frame {
+          max-width: 340px;
+          margin: 0 auto;
+          width: 100%;
+        }
+        .grid-3,
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .nav-link {
+          display: none;
+        }
+        .hero {
+          padding: 48px 0 34px;
+        }
+        section {
+          padding: 54px 0;
+        }
+        .mk-kpis {
+          grid-template-columns: 1fr;
+        }
+        .mk-charts-row {
+          grid-template-columns: 1fr;
+        }
+        .demo-iframe {
+          height: 580px;
+        }
+        .cta-box {
+          padding: 36px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="#" class="logo">
+          <span class="logo-badge"><span class="logo-dot"></span></span>
+          CABINA OS
+        </a>
+        <div class="nav-links">
+          <a href="#comparativa" class="nav-link">Antes vs. Después</a>
+          <a href="#demo" class="nav-link">Demo en Vivo</a>
+          <a href="#roles" class="nav-link">Para quién es</a>
+          <a href="#precios" class="nav-link">Planes</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+          <a href="#precios" class="btn btn-wa btn-sm" data-wa-cta="general">WhatsApp · Quiero mi Studio</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="studio-bg">
+      <header class="hero">
+        <div class="wrap">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> STUDIO PRIVADO 24/7 · ARTISTAS · DJS · PRODUCTORES</span>
+          <h1>Tu carrera musical ordenada en <span class="accent">un solo Studio privado 24/7</span></h1>
+          <p class="hero-sub">
+            Deja de perder tus cifras, lanzamientos, ideas y presskit en 10 chats distintos.
+            Ten tu propia app web con tu nombre, tus colores, gráficos reales interactivos y botón directo a tu WhatsApp de Booking.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#precios" class="btn btn-wa btn-lg" data-wa-cta="general">
+              💬 Quiero mi Studio por WhatsApp →
+            </a>
+            <a href="#demo" class="btn btn-lg">🚀 Probar Demo Interactiva</a>
+          </div>
+
+          <div class="trust-strip">
+            <span class="trust-item"><span class="trust-check">✓</span> <strong>Entrega en 24 horas</strong> con tu foto y colores</span>
+            <span class="trust-item"><span class="trust-check">✓</span> Funciona en <strong>iPhone, Android y PC</strong></span>
+            <span class="trust-item"><span class="trust-check">✓</span> Pago por <strong>Transferencia CL o MercadoPago</strong></span>
+          </div>
+
+          <!-- PC + iPhone Visual Mockup Showcase -->
+          <div class="mockup-stage">
+            <div class="mockup-controls">
+              <div class="mockup-label">
+                <span>VISTA PREVIA PC + IPHONE · Toca un perfil para ver cómo cambia tu Studio:</span>
+              </div>
+              <div class="role-pills" role="tablist" aria-label="Selector de perfil visual">
+                <button type="button" class="role-pill active" data-mockup-role="artista">🎤 Artista Urbano</button>
+                <button type="button" class="role-pill" data-mockup-role="dj">🎧 DJ Guaracha</button>
+                <button type="button" class="role-pill" data-mockup-role="productor">🎛️ Productor / Beats</button>
+              </div>
+            </div>
+
+            <div class="devices-grid">
+              <!-- Desktop Frame -->
+              <div class="mac-frame">
+                <div class="mac-topbar">
+                  <div class="win-dots"><span></span><span></span><span></span></div>
+                  <div class="url-bar"><span>🔒</span> cabina-os.app/<b id="mk-slug">tu-nombre</b></div>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">24/7 ONLINE</span>
+                </div>
+                <div class="mac-body">
+                  <div class="mk-header">
+                    <div class="mk-artist">
+                      <div class="mk-avatar" id="mk-avatar">KZ</div>
+                      <div>
+                        <div class="mk-name" id="mk-name">Kidd Zetta</div>
+                        <div class="mk-handle" id="mk-handle">@kiddzetta · Santiago, CL</div>
+                      </div>
+                    </div>
+                    <span class="mk-live-pill">● STUDIO ACTIVO</span>
+                  </div>
+
+                  <div class="mk-kpis">
+                    <div class="mk-kpi">
+                      <div class="mk-kpi-label" id="mk-k1-l">Oyentes Spotify</div>
+                      <div class="mk-kpi-val" id="mk-k1-v">48.4K</div>
+                      <div class="mk-kpi-delta" id="mk-k1-d">+18.4% este mes</div>
+                    </div>
+                    <div class="mk-kpi">
+                      <div class="mk-kpi-label" id="mk-k2-l">Streams Totales</div>
+                      <div class="mk-kpi-val" id="mk-k2-v">612K</div>
+                      <div class="mk-kpi-delta" id="mk-k2-d">+42K últimos 7d</div>
+                    </div>
+                    <div class="mk-kpi">
+                      <div class="mk-kpi-label" id="mk-k3-l">Instagram</div>
+                      <div class="mk-kpi-val" id="mk-k3-v">19.2K</div>
+                      <div class="mk-kpi-delta" id="mk-k3-d">+1.3K nuevos</div>
+                    </div>
+                  </div>
+
+                  <div class="mk-charts-row">
+                    <div class="mk-panel">
+                      <div class="mk-panel-title">
+                        <span>CRECIMIENTO SEMANAL</span>
+                        <span style="color:var(--cyan);">INTERACTIVO</span>
+                      </div>
+                      <div class="mk-bars" id="mk-bars">
+                        <div class="mk-bar-col"><div class="mk-bar" style="height:42%"></div><span class="mk-bar-lbl">S1</span></div>
+                        <div class="mk-bar-col"><div class="mk-bar" style="height:56%"></div><span class="mk-bar-lbl">S2</span></div>
+                        <div class="mk-bar-col"><div class="mk-bar" style="height:51%"></div><span class="mk-bar-lbl">S3</span></div>
+                        <div class="mk-bar-col"><div class="mk-bar" style="height:74%"></div><span class="mk-bar-lbl">S4</span></div>
+                        <div class="mk-bar-col"><div class="mk-bar" style="height:86%"></div><span class="mk-bar-lbl">S5</span></div>
+                        <div class="mk-bar-col"><div class="mk-bar" style="height:100%"></div><span class="mk-bar-lbl">HOY</span></div>
+                      </div>
+                    </div>
+                    <div class="mk-panel">
+                      <div class="mk-panel-title">
+                        <span id="mk-list-title">TOP TEMAS</span>
+                        <span>REAL</span>
+                      </div>
+                      <div class="mk-tracks" id="mk-tracks">
+                        <div class="mk-track"><span class="mk-track-name">1. Nocturno 2026</span><span class="mk-track-num">248K</span></div>
+                        <div class="mk-track"><span class="mk-track-name">2. Pasaje Sur</span><span class="mk-track-num">194K</span></div>
+                        <div class="mk-track"><span class="mk-track-name">3. Sin Freno</span><span class="mk-track-num">170K</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- iPhone Frame -->
+              <div class="iphone-frame">
+                <div class="iphone-notch"><span class="iphone-cam"></span></div>
+                <div class="iphone-screen">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="ph-badge">🪪 PRESSKIT / BOOKING</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">iOS · Android</span>
+                  </div>
+
+                  <div class="ph-profile">
+                    <div class="ph-avatar" id="ph-avatar">KZ</div>
+                    <div class="ph-title" id="ph-name">Kidd Zetta</div>
+                    <div class="ph-sub" id="ph-role">Artista Urbano · Santiago</div>
+                  </div>
+
+                  <div class="ph-stats">
+                    <div class="ph-stat">
+                      <b id="ph-s1-v">48.4K</b>
+                      <span id="ph-s1-l">Oyentes/mes</span>
+                    </div>
+                    <div class="ph-stat">
+                      <b id="ph-s2-v">612K</b>
+                      <span id="ph-s2-l">Streams</span>
+                    </div>
+                  </div>
+
+                  <div style="background:#0a0a0f;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:11.5px;color:var(--muted);">
+                    <div style="color:var(--text);font-weight:600;margin-bottom:4px;">📅 Próximo paso</div>
+                    <span id="ph-next">Estreno single + Videoclip · Viernes 20:00</span>
+                  </div>
+
+                  <div class="ph-wa-btn">💬 Reservar Fecha / Booking</div>
+                </div>
+                <div class="ph-homebar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- Comparativa Antes vs Después -->
+    <section id="comparativa" class="sec-border">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">POR QUÉ CAMBIAR HOY</span>
+          <h2>De llevar tu carrera en el Bloc de Notas a operar como un sello</h2>
+          <p>La diferencia entre improvisar cada semana y tener todos tus números, estrenos y booking listos en un toque.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="compare-card compare-before">
+            <span class="compare-tag tag-bad">❌ ANTES · BLOC DE NOTAS Y CHATS</span>
+            <h3>Desorden, capturas perdidas y oportunidades frías</h3>
+            <ul class="compare-list">
+              <li><span class="ic-bad">✕</span><span>Capturas sueltas de Spotify, YouTube e Instagram perdidas en tu galería sin saber si realmente creciste.</span></li>
+              <li><span class="ic-bad">✕</span><span>Ideas de letras, hooks y fechas de estreno repartidas entre notas del celular y mensajes a ti mismo.</span></li>
+              <li><span class="ic-bad">✕</span><span>Cuando una productora, discoteca o medio pide tus datos, terminas mandando un texto largo y poco profesional.</span></li>
+              <li><span class="ic-bad">✕</span><span>Cero historial diario: no recuerdas qué día se disparó un Reel, un set o un tema.</span></li>
+            </ul>
+          </div>
+
+          <div class="compare-card compare-after">
+            <span class="compare-tag tag-good">✓ DESPUÉS · TU CABINA OS 24/7</span>
+            <h3>Claridad total, imagen pro y cierre rápido desde el celular</h3>
+            <ul class="compare-list">
+              <li><span class="ic-good">✓</span><span>Gráficos interactivos con tus cifras reales de Spotify, IG, YouTube o SoundCloud en un solo panel oscuro.</span></li>
+              <li><span class="ic-good">✓</span><span>Historial día por día + agenda de lanzamientos + banco de ideas editables sin código desde tu teléfono.</span></li>
+              <li><span class="ic-good">✓</span><span>Pestaña Presskit / Booking con tu foto, tus mejores números y botón directo a tu WhatsApp para cerrar fechas.</span></li>
+              <li><span class="ic-good">✓</span><span>Lo guardas en la pantalla de inicio de tu iPhone o Android y funciona 24/7 como tu app privada.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Interactiva en Vivo -->
+    <section id="demo" class="sec-border">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">PRUÉBALA TÚ MISMO AHORA</span>
+          <h2>Explora la App Real en vivo aquí abajo</h2>
+          <p>Cambia entre Artista, DJ y Productor, toca los gráficos, entra al Presskit o prueba "Personalizar Studio" sin registrarte.</p>
+        </div>
+
+        <div class="demo-frame-wrap">
+          <div class="demo-bar">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <span>DEMO INTERACTIVA EN VIVO · Toca cualquier pestaña o gráfico 👇</span>
+            <a href="./app.html" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;font-weight:700;">Abrir pantalla completa ↗</a>
+          </div>
+          <iframe class="demo-iframe" src="./app.html" title="Demo interactiva CABINA OS" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roles -->
+    <section id="roles" class="sec-border">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">ADAPTADO A TU RUBRO</span>
+          <h2>Un Studio hecho a la medida de tu rol en la escena</h2>
+          <p>Te lo entregamos cargado con tu foto, tus colores, tus enlaces y tus cifras actuales.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="role-icon">🎤</div>
+            <h3>Artistas Emergentes</h3>
+            <p>Controla tu crecimiento real en Spotify, YouTube e Instagram y presenta tu proyecto como un artista consolidado.</p>
+            <ul class="mini-list">
+              <li>Top temas y crecimiento semanal</li>
+              <li>Calendario de estrenos y videoclips</li>
+              <li>Presskit listo para productoras y medios</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="role-icon">🎧</div>
+            <h3>DJs &amp; Guaracha</h3>
+            <p>Ordena tus sets, reproducciones y fechas cerradas de la temporada con un botón directo para reservar eventos.</p>
+            <ul class="mini-list">
+              <li>Ranking de tus sets más escuchados</li>
+              <li>Agenda de fechas y eventos confirmados</li>
+              <li>Link de Booking directo a tu WhatsApp</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="role-icon">🎛️</div>
+            <h3>Productores &amp; Beatmakers</h3>
+            <p>Muestra los streams acumulados de tus placements y lleva el control de tus ventas, licencias y banco de beats.</p>
+            <ul class="mini-list">
+              <li>Catálogo destacado con cifras reales</li>
+              <li>Seguimiento mensual de beats vendidos</li>
+              <li>Contacto rápido para exclusivos y mezclas</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo Funciona -->
+    <section class="sec-border">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">ENTREGA EN 24 HORAS</span>
+          <h2>Cómo activas tu Studio en 3 pasos simples</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="step-num">PASO 01</span>
+            <h3>Escríbenos por WhatsApp</h3>
+            <p>Toca cualquier botón con el mensaje prellenado <strong>"QUIERO MI STUDIO"</strong> y cuéntanos si eres Artista, DJ o Productor.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">PASO 02</span>
+            <h3>Envías tus datos y pagas fácil</h3>
+            <p>Nos pasas tu nombre artístico, foto, color favorito y links. Aceptamos <strong>Transferencia bancaria chilena</strong> o <strong>MercadoPago</strong>.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">PASO 03</span>
+            <h3>Recibes tu link 24/7 listo</h3>
+            <p>En menos de 24h te entregamos tu Studio personalizado + un video corto enseñándote a fijarlo en tu iPhone o Android.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Precios -->
+    <section id="precios" class="sec-border">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">PLANES TRANSPARENTES</span>
+          <h2>Invierte menos que una ida a comer y ordena todo tu año</h2>
+          <p>Sin contratos amarrados ni costos escondidos. Empiezas hoy directo por WhatsApp.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="eyebrow" style="color:#d4d4d8;border-color:var(--border-strong);background:var(--surface-2);">PAGO ÚNICO · TUYO PARA SIEMPRE</span>
+            <h3 style="margin-top:14px;font-size:24px;">Plan Studio Propio</h3>
+            <div class="price">$19.990 <span>CLP · único pago</span></div>
+            <p>Ideal si quieres tu propio Studio 24/7 listo para actualizar tus números, lanzamientos e ideas cuando quieras.</p>
+            <ul class="feat-list">
+              <li>Tu Studio 24/7 en la nube con tu nombre, foto y color de marca</li>
+              <li>Gráficos interactivos + Historial día por día + Lanzamientos e Ideas</li>
+              <li>Pestaña Presskit / Booking con botón directo a tu WhatsApp</li>
+              <li>Editor integrado sin código (actualizas todo desde tu celular)</li>
+              <li>Respaldo de datos en 1 clic + Entrega lista en 24 horas</li>
+            </ul>
+            <a href="#" class="btn btn-lg" style="width:100%;" data-wa-cta="propio">
+              💬 Pedir Studio Propio por WhatsApp →
+            </a>
+          </div>
+
+          <div class="card featured">
+            <span class="eyebrow">MÁS ELEGIDO · LLAVE EN MANO</span>
+            <h3 style="margin-top:14px;font-size:24px;">Plan Studio Pro + Reportes</h3>
+            <div class="price">$29.990 <span>CLP / mes</span></div>
+            <p>Para artistas, DJs y productores activos que quieren sus cifras siempre actualizadas sin mover un dedo.</p>
+            <ul class="feat-list">
+              <li>Todo lo del Plan Studio Propio + PIN privado de 4 dígitos</li>
+              <li>Actualización semanal hecha por nosotros (Spotify + IG + YouTube)</li>
+              <li>1 gráfica mensual profesional lista para subir a tus Historias</li>
+              <li>Soporte prioritario por WhatsApp para cargar nuevos estrenos</li>
+              <li>Sin contratos largos: renuevas solo si te aporta valor</li>
+            </ul>
+            <a href="#" class="btn btn-wa btn-lg" style="width:100%;" data-wa-cta="pro">
+              💬 Activar Studio Pro por WhatsApp →
+            </a>
+          </div>
+        </div>
+
+        <div class="pay-bar">
+          <span>🏦 <strong>Transferencia Bancaria Chile</strong></span>
+          <span>💳 <strong>Link de MercadoPago</strong> (Débito / Crédito)</span>
+          <span>⚡ <strong>Entrega garantizada en 24h</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="sec-border">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">DUDAS COMUNES</span>
+          <h2>Preguntas frecuentes</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Puedo ver una muestra con mi nombre antes de pagar?</summary>
+            <p>Sí. Escríbenos por WhatsApp con tu @ de Instagram o Spotify y te mandamos un video corto de 15 segundos mostrando cómo se vería tu propio CABINA OS con tus colores y tus números.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Necesito saber programar o tener computador?</summary>
+            <p>Para nada. Todo se edita desde el celular en la pestaña "Personalizar Studio" y con formularios simples para agregar días de avance, lanzamientos o ideas en segundos.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo se abre en iPhone y Android?</summary>
+            <p>Es una app web 100% responsiva que funciona 24/7 en cualquier navegador y se fija en tu pantalla de inicio ("Agregar a inicio") para abrirla como si fuera una app nativa de tu teléfono.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo se realiza el pago?</summary>
+            <p>Directo por WhatsApp sin trámites largos: puedes pagar por transferencia bancaria chilena o con tarjeta vía link oficial de MercadoPago.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cuánto tardan en entregar mi Studio personalizado?</summary>
+            <p>En menos de 24 horas desde que nos mandas tu foto, tu color y tus links ya tienes tu link funcionando 24/7 listo para usar y compartir.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section style="padding-top:20px;">
+      <div class="wrap">
+        <div class="cta-box">
+          <span class="eyebrow">LISTO EN MENOS DE 24 HORAS</span>
+          <h2>¿Quieres ver cómo se vería tu carrera dentro de tu propio Studio?</h2>
+          <p>
+            Mándanos un WhatsApp diciendo <strong>"QUIERO MI STUDIO"</strong> y te mostramos una demo personalizada con tu nombre artístico.
+          </p>
+          <div class="hero-cta">
+            <a href="#" class="btn btn-wa btn-lg" data-wa-cta="demo">💬 Pedir mi Studio por WhatsApp →</a>
+            <a href="./app.html" target="_blank" rel="noopener" class="btn btn-lg">Ver Demo Completa ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      CABINA OS · Herramientas digitales 24/7 para artistas, DJs y productores musicales · 2026
+    </footer>
+
+    <!-- Floating WhatsApp CTA -->
+    <a href="#" class="wa-float" data-wa-cta="general" aria-label="Escribir por WhatsApp a CABINA OS">
+      <span>💬</span>
+      <span>QUIERO MI STUDIO</span>
+    </a>
+
+    <script>
+      // =========================================================================
+      // CONFIGURACIÓN COMERCIAL ÚNICA (Cambia el número aquí y actualiza toda la web)
+      // =========================================================================
+      const CABINA_CONFIG = {
+        whatsappNumber: '569TU_NUMERO_WSP', // Ej: '56912345678' (sin + ni espacios)
+        messages: {
+          general: 'QUIERO MI STUDIO — Hola! Quiero activar mi CABINA OS 24/7.',
+          propio: 'QUIERO MI STUDIO — Hola! Quiero el Plan Studio Propio ($19.990 CLP pago único).',
+          pro: 'QUIERO MI STUDIO — Hola! Quiero activar el Plan Studio Pro + Reportes ($29.990 CLP/mes).',
+          demo: 'QUIERO MI STUDIO — Hola! Me gustaría ver una demo con mi nombre artístico.'
+        }
+      };
+
+      (function wireWhatsAppButtons() {
+        const cleanNum = CABINA_CONFIG.whatsappNumber.replace(/[^\dA-Za-z_]/g, '');
+        document.querySelectorAll('[data-wa-cta]').forEach((el) => {
+          const key = el.getAttribute('data-wa-cta') || 'general';
+          const msg = CABINA_CONFIG.messages[key] || CABINA_CONFIG.messages.general;
+          el.setAttribute('href', `https://wa.me/${cleanNum}?text=${encodeURIComponent(msg)}`);
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
+        });
+      })();
+
+      // Interactive PC + iPhone Mockup Switcher
+      const MOCKUP_PRESETS = {
+        artista: {
+          accent: '#e63946',
+          slug: 'kidd-zetta',
+          avatar: 'KZ',
+          name: 'Kidd Zetta',
+          handle: '@kiddzetta · Santiago, CL',
+          role: 'Artista Urbano · Santiago',
+          k1: ['Oyentes Spotify', '48.4K', '+18.4% este mes'],
+          k2: ['Streams Totales', '612K', '+42K últimos 7d'],
+          k3: ['Instagram', '19.2K', '+1.3K nuevos'],
+          bars: [42, 56, 51, 74, 86, 100],
+          listTitle: 'TOP TEMAS',
+          tracks: [
+            ['1. Nocturno 2026', '248K'],
+            ['2. Pasaje Sur', '194K'],
+            ['3. Sin Freno', '170K']
+          ],
+          phS1: ['48.4K', 'Oyentes/mes'],
+          phS2: ['612K', 'Streams'],
+          next: 'Estreno single + Videoclip · Viernes 20:00'
+        },
+        dj: {
+          accent: '#00f5d4',
+          slug: 'dj-krono',
+          avatar: 'DK',
+          name: 'DJ Krono',
+          handle: '@djkrono.cl · Viña del Mar, CL',
+          role: 'DJ Guaracha & Club · Viña',
+          k1: ['Plays en Sets', '134K', '+26.2% este mes'],
+          k2: ['Fechas Cerradas', '14', 'Temporada 2026'],
+          k3: ['Instagram', '24.8K', '+2.1K nuevos'],
+          bars: [38, 62, 58, 80, 91, 100],
+          listTitle: 'TOP SETS',
+          tracks: [
+            ['1. Guaracha Session #09', '64K'],
+            ['2. Afterclub Live Mix', '41K'],
+            ['3. Verano Privado Set', '29K']
+          ],
+          phS1: ['134K', 'Plays Sets'],
+          phS2: ['14', 'Fechas/temp'],
+          next: 'Sábado 01:30 AM · Club Costanera (Confirmado)'
+        },
+        productor: {
+          accent: '#a855f7',
+          slug: 'vortex-beats',
+          avatar: 'VB',
+          name: 'Vortex Beats',
+          handle: '@vortex.prod · Concepción, CL',
+          role: 'Productor & Beatmaker',
+          k1: ['Streams Placements', '1.4M', '+112K este mes'],
+          k2: ['Beats Vendidos', '27', 'Últimos 30 días'],
+          k3: ['Catálogo Activo', '68', 'Listos pa’ licencia'],
+          bars: [48, 52, 68, 72, 88, 100],
+          listTitle: 'PLACEMENTS',
+          tracks: [
+            ['1. Modo Avión (Prod)', '680K'],
+            ['2. 4AM en el Bloque', '430K'],
+            ['3. Baja la Ventana', '290K']
+          ],
+          phS1: ['1.4M', 'Placements'],
+          phS2: ['27', 'Licencias/mes'],
+          next: 'Pack 5 Beats Trap/Reggaetón · Lanzamiento Lunes'
+        }
+      };
+
+      function applyMockupRole(roleKey) {
+        const p = MOCKUP_PRESETS[roleKey];
+        if (!p) return;
+        document.documentElement.style.setProperty('--mockup-accent', p.accent);
+        document.getElementById('mk-slug').textContent = p.slug;
+        document.getElementById('mk-avatar').textContent = p.avatar;
+        document.getElementById('mk-name').textContent = p.name;
+        document.getElementById('mk-handle').textContent = p.handle;
+
+        document.getElementById('mk-k1-l').textContent = p.k1[0];
+        document.getElementById('mk-k1-v').textContent = p.k1[1];
+        document.getElementById('mk-k1-d').textContent = p.k1[2];
+
+        document.getElementById('mk-k2-l').textContent = p.k2[0];
+        document.getElementById('mk-k2-v').textContent = p.k2[1];
+        document.getElementById('mk-k2-d').textContent = p.k2[2];
+
+        document.getElementById('mk-k3-l').textContent = p.k3[0];
+        document.getElementById('mk-k3-v').textContent = p.k3[1];
+        document.getElementById('mk-k3-d').textContent = p.k3[2];
+
+        document.getElementById('mk-list-title').textContent = p.listTitle;
+        const barEls = document.querySelectorAll('#mk-bars .mk-bar');
+        p.bars.forEach((h, i) => {
+          if (barEls[i]) barEls[i].style.height = h + '%';
+        });
+
+        const tracksWrap = document.getElementById('mk-tracks');
+        tracksWrap.innerHTML = p.tracks
+          .map(
+            ([title, num]) =>
+              `<div class="mk-track"><span class="mk-track-name">${title}</span><span class="mk-track-num">${num}</span></div>`
+          )
+          .join('');
+
+        document.getElementById('ph-avatar').textContent = p.avatar;
+        document.getElementById('ph-name').textContent = p.name;
+        document.getElementById('ph-role').textContent = p.role;
+        document.getElementById('ph-s1-v').textContent = p.phS1[0];
+        document.getElementById('ph-s1-l').textContent = p.phS1[1];
+        document.getElementById('ph-s2-v').textContent = p.phS2[0];
+        document.getElementById('ph-s2-l').textContent = p.phS2[1];
+        document.getElementById('ph-next').textContent = p.next;
+
+        document.querySelectorAll('[data-mockup-role]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-mockup-role') === roleKey);
+        });
+      }
+
+      document.querySelectorAll('[data-mockup-role]').forEach((btn) => {
+        btn.addEventListener('click', () => applyMockupRole(btn.getAttribute('data-mockup-role')));
+      });
+    </script>
+  </body>
+</html>

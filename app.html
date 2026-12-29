@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CABINA OS — Studio Privado para Artistas, DJs y Productores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <style>
+      :root {
+        --bg: #070709;
+        --surface: #111115;
+        --surface-2: #18181f;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #f4f4f5;
+        --muted: #9ca3af;
+        --accent: #e63946;
+        --accent-soft: rgba(230, 57, 70, 0.16);
+        --green: #22c55e;
+        --cyan: #00f5d4;
+        --blue: #38bdf8;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { max-width: 100%; overflow-x: hidden; }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        line-height: 1.45;
+      }
+
+      /* Demo Role Switcher Strip */
+      .demo-strip {
+        background: linear-gradient(90deg, rgba(230,57,70,0.16), rgba(0,245,212,0.10));
+        border-bottom: 1px solid var(--border);
+        padding: 8px 16px;
+      }
+      .demo-strip-inner {
+        max-width: 1200px; margin: 0 auto;
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 10px; flex-wrap: wrap;
+        font-size: 12px;
+      }
+      .demo-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+      .mini-pill {
+        background: rgba(255,255,255,0.06); color: var(--text);
+        border: 1px solid var(--border); border-radius: 999px;
+        padding: 4px 11px; font-size: 11.5px; font-weight: 600;
+        cursor: pointer; font-family: 'Space Grotesk', sans-serif;
+      }
+      .mini-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+      /* Sticky Topbar */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(7, 7, 9, 0.94);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar-inner {
+        max-width: 1200px; margin: 0 auto; padding: 14px 18px;
+        display: flex; flex-wrap: wrap; align-items: center;
+        justify-content: space-between; gap: 12px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .avatar {
+        width: 44px; height: 44px; border-radius: 999px;
+        border: 2px solid var(--accent); object-fit: cover;
+        background: var(--surface-2); display: flex; align-items: center;
+        justify-content: center; font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700; font-size: 18px; flex-shrink: 0; overflow: hidden;
+      }
+      .avatar img { width: 100%; height: 100%; object-fit: cover; }
+      .brand-title {
+        font-family: 'Space Grotesk', sans-serif; font-size: 18px;
+        font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere;
+      }
+      .brand-meta {
+        font-family: 'JetBrains Mono', monospace; font-size: 11px;
+        color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      }
+      .status-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--green); display: inline-block; }
+      .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+      .btn {
+        background: var(--surface-2); color: var(--text);
+        border: 1px solid var(--border); padding: 8px 14px;
+        border-radius: 8px; font-family: 'Space Grotesk', sans-serif;
+        font-size: 13px; font-weight: 600; cursor: pointer;
+        text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+        transition: all 0.15s ease;
+      }
+      .btn:hover { background: #23232d; border-color: rgba(255,255,255,0.22); }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .btn-primary:hover { filter: brightness(1.08); }
+
+      .tabs-wrap {
+        max-width: 1200px; margin: 0 auto; padding: 0 18px 12px;
+        display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+      }
+      .tabs-wrap::-webkit-scrollbar { display: none; }
+      .tab-btn, .pill-btn {
+        background: transparent; border: 1px solid var(--border);
+        color: var(--muted); padding: 8px 14px; border-radius: 999px;
+        font-family: 'Space Grotesk', sans-serif; font-size: 13px;
+        font-weight: 600; cursor: pointer; white-space: nowrap;
+        transition: all 0.15s ease;
+      }
+      .tab-btn:hover, .pill-btn:hover { color: var(--text); }
+      .tab-btn.active, .pill-btn.active {
+        background: var(--accent-soft); border-color: var(--accent); color: #fff;
+      }
+
+      main { max-width: 1200px; margin: 0 auto; padding: 20px 18px 72px; }
+      .view { display: none; flex-direction: column; gap: 18px; }
+      .view.active { display: flex; }
+
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .grid-explorer { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+      .grid-2 > *, .grid-explorer > * { min-width: 0; }
+      .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 16px; padding: 18px 20px;
+        min-width: 0; max-width: 100%; overflow: hidden;
+      }
+      .card-head {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 10px; margin-bottom: 14px; flex-wrap: wrap; min-width: 0;
+      }
+      .card-title {
+        font-family: 'Space Grotesk', sans-serif; font-size: 16px;
+        font-weight: 700; display: flex; align-items: center; gap: 8px;
+        flex-wrap: wrap; min-width: 0; overflow-wrap: anywhere;
+      }
+      .badge {
+        font-family: 'JetBrains Mono', monospace; font-size: 11px;
+        font-weight: 700; padding: 4px 10px; border-radius: 999px;
+        background: rgba(255,255,255,0.06); color: var(--muted);
+        border: 1px solid var(--border); max-width: 100%;
+        white-space: normal; word-break: break-word;
+      }
+      .badge.green { color: var(--green); border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.1); }
+      .badge.accent { color: #fff; border-color: var(--accent); background: var(--accent-soft); }
+
+      .kpi-box {
+        background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 12px; padding: 14px; min-width: 0; overflow: hidden;
+      }
+      .kpi-lbl {
+        font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+        text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .kpi-val {
+        font-family: 'Space Grotesk', sans-serif; font-size: clamp(20px, 2.4vw, 28px);
+        font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere; line-height: 1.15;
+      }
+      .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+
+      .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .chart-box { position: relative; width: 100%; height: 310px; cursor: pointer; overflow: hidden; }
+      .inspector-box {
+        background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 12px; padding: 15px; display: flex; flex-direction: column;
+        gap: 10px; max-height: 340px; overflow-y: auto; overflow-x: hidden; min-width: 0;
+      }
+      .inspector-hint {
+        font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+        color: var(--cyan); overflow-wrap: anywhere;
+      }
+
+      .item-list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+      .row-card {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 12px; padding: 12px 14px; min-width: 0; max-width: 100%;
+      }
+      .row-card > div { min-width: 0; flex: 1; }
+      .row-title { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+      .row-sub { font-size: 12px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+
+      .day-btn {
+        flex: 1 1 180px; min-width: 0; max-width: 100%; text-align: left;
+        background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 12px; padding: 12px 14px; color: var(--text);
+        cursor: pointer; transition: all 0.15s ease; overflow-wrap: anywhere;
+      }
+      .day-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+
+      /* Forms & Editor */
+      .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+      .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+      .field label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; }
+      .input, .textarea, .select {
+        width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+        color: var(--text); padding: 10px 12px; border-radius: 8px;
+        font-size: 13.5px; font-family: inherit;
+      }
+      .textarea { min-height: 76px; resize: vertical; }
+      .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+      .swatch {
+        width: 30px; height: 30px; border-radius: 999px; cursor: pointer;
+        border: 2px solid transparent;
+      }
+      .swatch.active { border-color: #fff; transform: scale(1.1); }
+
+      /* Presskit Card */
+      .presskit-hero {
+        background: radial-gradient(circle at top right, var(--accent-soft), var(--surface-2) 60%);
+        border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+      }
+
+      #toast {
+        position: fixed; bottom: 20px; right: 20px; z-index: 90;
+        background: #18181f; border: 1px solid var(--green); color: #fff;
+        padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+        opacity: 0; pointer-events: none; transform: translateY(8px); transition: all 0.2s ease;
+      }
+      #toast.show { opacity: 1; transform: translateY(0); }
+
+      @media (max-width: 820px) {
+        .grid-2, .grid-explorer { grid-template-columns: 1fr; }
+        .chart-box { height: 250px; }
+        main { padding: 14px 12px 56px; }
+        .card { padding: 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Demo Preset Switcher (para mostrarle al cliente su rubro en 1 clic) -->
+    <div class="demo-strip">
+      <div class="demo-strip-inner">
+        <div class="demo-pills">
+          <span style="font-family:'JetBrains Mono',monospace;color:var(--muted);">DEMO RÁPIDA:</span>
+          <button class="mini-pill active" data-preset="artista">🎤 Artista Urbano</button>
+          <button class="mini-pill" data-preset="dj">🎧 DJ Guaracha</button>
+          <button class="mini-pill" data-preset="prod">🎛️ Productor / Beats</button>
+        </div>
+        <a href="./index.html" style="color:var(--cyan);font-family:'JetBrains Mono',monospace;text-decoration:none;">← Ver Página de Venta</a>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="avatar" id="ui-avatar">KB</div>
+          <div>
+            <div class="brand-title" id="ui-name">KID BOREAL</div>
+            <div class="brand-meta">
+              <span class="status-dot"></span>
+              <span id="ui-role">ARTISTA URBANO CL</span>
+              <span>·</span>
+              <span id="ui-handle">@kidboreal.cl</span>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="btn-export-json">⬇ Respaldar</button>
+          <button class="btn btn-primary" data-jump="editar">⚙️ Editar Mis Datos</button>
+        </div>
+      </div>
+      <nav class="tabs-wrap">
+        <button class="tab-btn active" data-tab="resumen">📊 Gráficos &amp; Números</button>
+        <button class="tab-btn" data-tab="historial">📅 Historial por Día</button>
+        <button class="tab-btn" data-tab="lanzamientos">🚀 Lanzamientos &amp; Ideas</button>
+        <button class="tab-btn" data-tab="presskit">🪪 Presskit / Booking</button>
+        <button class="tab-btn" data-tab="editar">⚙️ Personalizar Studio</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- TAB 1: GRÁFICOS & NÚMEROS -->
+      <section id="view-resumen" class="view active">
+        <div class="kpi-row" id="kpi-main-row"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🎛️ Explorador de Gráficos (Toca cualquier barra, punto o tramo)</div>
+            <span class="badge accent" id="chart-hint-badge">Interactivo</span>
+          </div>
+          <div class="pill-row" id="chart-pills">
+            <button class="pill-btn active" data-chart="growth">📈 Crecimiento Real</button>
+            <button class="pill-btn" data-chart="tracks">📊 Top Temas / Sets</button>
+            <button class="pill-btn" data-chart="platforms">🍩 Distribución por Plataforma</button>
+          </div>
+          <div class="grid-explorer">
+            <div class="chart-box"><canvas id="chart-main"></canvas></div>
+            <div class="inspector-box" id="chart-inspector"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: HISTORIAL POR DÍA -->
+      <section id="view-historial" class="view">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">📅 Historial de Avance Diario</div>
+            <span class="badge green" id="hist-badge">-- días</span>
+          </div>
+          <div class="pill-row" id="day-buttons"></div>
+          <div id="day-detail-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">➕ Registrar Nuevo Día de Avance</div>
+            <span class="badge">Se guarda al instante</span>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>Fecha / Etiqueta</label><input id="add-day-label" class="input" placeholder="Ej: 30 Dic" /></div>
+            <div class="field"><label>Oyentes / Seguidores</label><input id="add-day-m1" type="number" class="input" placeholder="Ej: 18500" /></div>
+            <div class="field"><label>Reproducciones / Vistas</label><input id="add-day-m2" type="number" class="input" placeholder="Ej: 94200" /></div>
+            <div class="field"><label>Qué se lanzó o logró</label><input id="add-day-note" class="input" placeholder="Ej: Salió single + Reel 4K vistas" /></div>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn btn-primary" id="btn-add-day">+ Guardar Día en Historial</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LANZAMIENTOS & IDEAS -->
+      <section id="view-lanzamientos" class="view">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">🚀 Próximos Lanzamientos &amp; Estrenos</div>
+              <span class="badge accent" id="rel-count">0</span>
+            </div>
+            <div class="item-list" id="releases-list"></div>
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="new-rel-title" class="input" style="flex:1;min-width:160px;" placeholder="Nuevo tema / set / fecha..." />
+              <input id="new-rel-date" class="input" style="width:130px;" placeholder="Ej: 15 Ene" />
+              <button class="btn btn-primary" id="btn-add-rel">+ Agregar</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">💡 Banco de Ideas, Hooks y Pendientes</div>
+              <span class="badge green" id="ideas-count">0</span>
+            </div>
+            <div class="item-list" id="ideas-list"></div>
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="new-idea-text" class="input" style="flex:1;min-width:180px;" placeholder="Escribe una idea de Reel, tema o collab..." />
+              <button class="btn btn-primary" id="btn-add-idea">+ Guardar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PRESSKIT / BOOKING -->
+      <section id="view-presskit" class="view">
+        <div class="presskit-hero">
+          <div style="min-width:0;flex:1;">
+            <span class="badge accent" id="pk-role">ARTISTA URBANO CL</span>
+            <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4vw,38px);margin-top:10px;" id="pk-name">KID BOREAL</h1>
+            <p style="color:#d4d4d8;font-size:14px;margin-top:8px;max-width:640px;" id="pk-bio"></p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a id="pk-whatsapp" class="btn btn-primary" target="_blank" rel="noopener">📲 Contratar / Booking</a>
+            <button class="btn" id="btn-copy-pk">📋 Copiar Resumen Presskit</button>
+          </div>
+        </div>
+
+        <div class="kpi-row" id="pk-kpis"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🔥 Catálogo Destacado (Cifras Reales)</div>
+            <span class="badge green">Verificado</span>
+          </div>
+          <div class="item-list" id="pk-tracks"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PERSONALIZAR STUDIO (WHITE-LABEL) -->
+      <section id="view-editar" class="view">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">⚙️ Personaliza tu Studio en 30 Segundos (Sin Código)</div>
+            <span class="badge green">Guardado automático</span>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>Nombre Artístico / Marca</label><input id="ed-name" class="input" /></div>
+            <div class="field"><label>Rol / Subtítulo</label><input id="ed-role" class="input" /></div>
+            <div class="field"><label>Instagram @handle</label><input id="ed-handle" class="input" /></div>
+            <div class="field"><label>Ciudad / País</label><input id="ed-city" class="input" /></div>
+            <div class="field"><label>WhatsApp Booking (ej: 56912345678)</label><input id="ed-wa" class="input" /></div>
+            <div class="field"><label>URL Foto de Perfil (opcional)</label><input id="ed-avatar" class="input" placeholder="https://..." /></div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label>Bio corta para Presskit / Productoras</label>
+            <textarea id="ed-bio" class="textarea"></textarea>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label>Color de tu Marca</label>
+            <div class="swatches" id="color-swatches">
+              <div class="swatch" data-color="#e63946" style="background:#e63946;"></div>
+              <div class="swatch" data-color="#00f5d4" style="background:#00f5d4;"></div>
+              <div class="swatch" data-color="#f59e0b" style="background:#f59e0b;"></div>
+              <div class="swatch" data-color="#a855f7" style="background:#a855f7;"></div>
+              <div class="swatch" data-color="#22c55e" style="background:#22c55e;"></div>
+              <div class="swatch" data-color="#38bdf8" style="background:#38bdf8;"></div>
+            </div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-save-profile">💾 Guardar Cambios</button>
+            <button class="btn" id="btn-reset-demo">↺ Restaurar Demo Original</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast">Guardado ✓</div>
+
+    <script>
+      const PRESETS = {
+        artista: {
+          name: 'KID BOREAL',
+          role: 'ARTISTA URBANO · SANTIAGO CL',
+          handle: '@kidboreal.cl',
+          city: 'Santiago, Chile',
+          whatsapp: '56900000000',
+          avatar: '',
+          accent: '#e63946',
+          bio: 'Artista emergente de trap y urbano chileno. Mezcla de sonido callejero 2026 con estética cinematográfica. Disponible para shows, festivales y colaboraciones.',
+          kpis: [
+            { label: 'Oyentes Spotify', value: 18420, sub: '+3,210 este mes', color: '#22c55e' },
+            { label: 'Streams Totales', value: 412890, sub: 'Spotify + YouTube', color: '#38bdf8' },
+            { label: 'Seguidores IG', value: 6840, sub: '+420 últimos 7 días', color: '#f4f4f5' },
+            { label: 'Reels 30 Días', value: 89340, sub: 'vistas orgánicas exactas', color: '#f59e0b' },
+          ],
+          platforms: [
+            { name: 'Spotify', value: 268400, color: '#22c55e' },
+            { name: 'YouTube', value: 144490, color: '#e63946' },
+            { name: 'Instagram Reels', value: 89340, color: '#a855f7' },
+            { name: 'TikTok', value: 52100, color: '#00f5d4' },
+          ],
+          tracks: [
+            { title: 'NOCHE EN EL PASAJE (Solo)', streams: 164200, platform: 'Spotify + YT' },
+            { title: 'SIN FRENO 2026 (ft. Prod. K)', streams: 98450, platform: 'Spotify + YT' },
+            { title: 'MODO AVIÓN (Video Oficial)', streams: 76320, platform: 'YouTube' },
+            { title: 'DE CERO A CIEN', streams: 48910, platform: 'Spotify' },
+            { title: 'FREESTYLE SESIÓN #04', streams: 25010, platform: 'YouTube' },
+          ],
+          days: [
+            { dia: '26 Dic', m1: 15210, m2: 368400, note: 'Teaser 15s en Reels alcanzó 18,400 vistas y 310 guardados.' },
+            { dia: '27 Dic', m1: 16480, m2: 384120, note: 'Estreno oficial en Spotify + 4 páginas urbanas compartieron el lyric.' },
+            { dia: '28 Dic', m1: 17650, m2: 399540, note: 'Entró a 2 playlists editoriales emergentes + 140 nuevos seguidores IG.' },
+            { dia: '29 Dic', m1: 18420, m2: 412890, note: 'Videoclip supera 76K en YouTube · 2 propuestas de fecha en vivo.' },
+          ],
+          releases: [
+            { title: 'EP "PASAJE NOCTURNO" (5 Tracks)', date: '18 Ene', status: 'Master listo' },
+            { title: 'Videoclip "SIN FRENO" 4K', date: '05 Ene', status: 'En edición' },
+            { title: 'Collab Sorpresa (Beatmaker CL)', date: '30 Ene', status: 'Grabando voz' },
+          ],
+          ideas: [
+            'Reel "Detrás del beat": mostrar cómo nació el coro en 20 segundos',
+            'Invitar como colaborador al productor y director audiovisual en el estreno',
+            'Hacer Live de 15 min escuchando el EP antes del lanzamiento',
+          ],
+        },
+        dj: {
+          name: 'DJ KROMA CL',
+          role: 'DJ & PRODUCTOR GUARACHA · CHILE',
+          handle: '@djkroma.cl',
+          city: 'Santiago / Valparaíso, CL',
+          whatsapp: '56900000000',
+          avatar: '',
+          accent: '#00f5d4',
+          bio: 'DJ y productor de Guaracha, Rave y House chileno. Sets de alta energía a 130 BPM para clubes, sunsets y festivales en todo Chile.',
+          kpis: [
+            { label: 'Plays en Sets', value: 128450, sub: 'YouTube + SoundCloud', color: '#00f5d4' },
+            { label: 'Fechas Cerradas', value: 14, sub: 'Temporada Verano 2027', color: '#22c55e' },
+            { label: 'Seguidores IG', value: 9320, sub: '+680 este mes', color: '#f4f4f5' },
+            { label: 'Reels Cabina', value: 142600, sub: 'vistas reales 30 días', color: '#f59e0b' },
+          ],
+          platforms: [
+            { name: 'YouTube Sets', value: 78200, color: '#e63946' },
+            { name: 'SoundCloud', value: 50250, color: '#f59e0b' },
+            { name: 'Instagram Reels', value: 142600, color: '#00f5d4' },
+            { name: 'TikTok Clips', value: 64300, color: '#a855f7' },
+          ],
+          tracks: [
+            { title: 'LIVE SET GUARACHA VOL. 4 (45m)', streams: 46800, platform: 'YouTube' },
+            { title: 'REMIX VERANO 130 BPM (Free DL)', streams: 34200, platform: 'SoundCloud' },
+            { title: 'SUNSET CABINA VIÑA DEL MAR', streams: 25150, platform: 'YouTube' },
+            { title: 'PERREO X GUARACHA EDIT', streams: 14800, platform: 'SoundCloud' },
+            { title: 'INTRO SHOW RAVE 2026', streams: 7500, platform: 'YouTube' },
+          ],
+          days: [
+            { dia: '26 Dic', m1: 8640, m2: 112400, note: 'Clip de 15s del drop en club llegó a 24,100 vistas.' },
+            { dia: '27 Dic', m1: 8890, m2: 118900, note: 'Se cerraron 2 fechas nuevas en Santiago y Concepción.' },
+            { dia: '28 Dic', m1: 9110, m2: 123600, note: 'Set Vol. 4 superó 46K reproducciones en YouTube.' },
+            { dia: '29 Dic', m1: 9320, m2: 128450, note: 'Reel en colaboración con medios de guaracha disparó +210 seguidores.' },
+          ],
+          releases: [
+            { title: 'LIVE SET GUARACHA VOL. 5 (En vivo)', date: '10 Ene', status: 'Grabado' },
+            { title: 'Pack 10 Edits para DJs (WAV)', date: '16 Ene', status: 'Mezclando' },
+            { title: 'Fecha Club Santiago Centro', date: '24 Ene', status: 'Confirmado ✅' },
+          ],
+          ideas: [
+            'Reel "Antes vs Después del Drop" con barra de BPM en pantalla',
+            'Regalar 1 edit exclusivo a quienes comenten la palabra SET',
+            'Subir recorte vertical del set de 45 min como 5 Reels en tanda',
+          ],
+        },
+        prod: {
+          name: '808 VALLE PROD',
+          role: 'PRODUCTOR MUSICAL & BEATMAKER CL',
+          handle: '@808valle.prod',
+          city: 'Santiago, Chile',
+          whatsapp: '56900000000',
+          avatar: '',
+          accent: '#f59e0b',
+          bio: 'Productor de Trap, Reggaetón y Drill chileno. Beats exclusivos, mezcla y máster profesional para artistas emergentes y consolidados.',
+          kpis: [
+            { label: 'Streams Placements', value: 1840200, sub: 'temas producidos', color: '#22c55e' },
+            { label: 'Licencias Mes', value: 27, sub: 'Beats vendidos', color: '#f59e0b' },
+            { label: 'Artistas Activos', value: 19, sub: 'en cartera', color: '#38bdf8' },
+            { label: 'Catálogo Beats', value: 64, sub: 'listos para venta', color: '#f4f4f5' },
+          ],
+          platforms: [
+            { name: 'Licencias WAV', value: 16, color: '#f59e0b' },
+            { name: 'Exclusivos', value: 5, color: '#22c55e' },
+            { name: 'Mezcla & Máster', value: 6, color: '#38bdf8' },
+          ],
+          tracks: [
+            { title: 'LLEGAMOS TARDE (Prod. 808 Valle)', streams: 742000, platform: 'Spotify + YT' },
+            { title: 'CALLE Y NEÓN (ft. Artista CL)', streams: 518400, platform: 'Spotify + YT' },
+            { title: 'NO FALLAMOS (Mix & Master)', streams: 312800, platform: 'YouTube' },
+            { title: 'TYPE BEAT "SANTIAGO DRILL"', streams: 168000, platform: 'YouTube' },
+            { title: 'BEAT PACK VOL. 3 (Demo)', streams: 99000, platform: 'YouTube' },
+          ],
+          days: [
+            { dia: '26 Dic', m1: 21, m2: 1710000, note: '3 licencias WAV vendidas desde YouTube Type Beats.' },
+            { dia: '27 Dic', m1: 23, m2: 1758000, note: 'Placement nuevo superó 500K vistas en YouTube.' },
+            { dia: '28 Dic', m1: 25, m2: 1802500, note: '2 sesiones de mezcla cerradas por DM de Instagram.' },
+            { dia: '29 Dic', m1: 27, m2: 1840200, note: 'Récord mensual de 27 ventas · 1 beat exclusivo reservado.' },
+          ],
+          releases: [
+            { title: 'Beat Pack "UNDERGROUND CL VOL. 4" (10 Beats)', date: '08 Ene', status: 'Listo' },
+            { title: 'Single con Artista Emergente (Mix/Master)', date: '14 Ene', status: 'Revisión final' },
+            { title: 'Drumkit Chile 2026 (One-Shots + 808s)', date: '25 Ene', status: 'En proceso' },
+          ],
+          ideas: [
+            'Reel "Haciendo un beat en 30 segundos" mostrando el FL Studio / Ableton',
+            'Mostrar cifra real de streams de mis placements para cerrar exclusivos',
+            'Ofrecer pack "Beat + Mezcla" con descuento por 48 horas',
+          ],
+        },
+      };
+
+      const STORAGE_KEY = 'cabina_os_studio_v1';
+      let currentPreset = 'artista';
+      let state = loadState();
+      let activeChart = 'growth';
+      let selectedDay = 0;
+      let chartInstance = null;
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) return JSON.parse(saved);
+        } catch {}
+        return structuredClone(PRESETS.artista);
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove('show'), 2500);
+      }
+
+      function fmt(n) {
+        return Number(n || 0).toLocaleString('es-CL');
+      }
+
+      function applyAccent(hex) {
+        document.documentElement.style.setProperty('--accent', hex);
+        document.documentElement.style.setProperty('--accent-soft', hex + '29');
+      }
+
+      // Navigation tabs
+      function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + tab));
+      }
+      document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.jump)));
+
+      // Preset Switcher
+      document.querySelectorAll('.mini-pill[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentPreset = btn.dataset.preset;
+          document.querySelectorAll('.mini-pill[data-preset]').forEach((b) => b.classList.toggle('active', b === btn));
+          state = structuredClone(PRESETS[currentPreset]);
+          selectedDay = state.days.length - 1;
+          saveState();
+          renderAll();
+          showToast('Modo demo cambiado ✓');
+        });
+      });
+
+      function renderChart(type) {
+        activeChart = type;
+        document.querySelectorAll('#chart-pills .pill-btn').forEach((b) => b.classList.toggle('active', b.dataset.chart === type));
+        if (chartInstance) chartInstance.destroy();
+        const ctx = document.getElementById('chart-main').getContext('2d');
+        const insp = document.getElementById('chart-inspector');
+
+        if (type === 'growth') {
+          document.getElementById('chart-hint-badge').textContent = 'Toca un día → ver detalle';
+          const showDay = (i) => {
+            const d = state.days[i];
+            if (!d) return;
+            insp.innerHTML = `
+              <div class="inspector-hint">📅 DÍA SELECCIONADO: ${d.dia}</div>
+              <div class="kpi-row">
+                <div class="kpi-box"><div class="kpi-lbl">${state.kpis[0]?.label || 'Métrica 1'}</div><div class="kpi-val">${fmt(d.m1)}</div></div>
+                <div class="kpi-box"><div class="kpi-lbl">${state.kpis[1]?.label || 'Métrica 2'}</div><div class="kpi-val" style="color:var(--green);">${fmt(d.m2)}</div></div>
+              </div>
+              <div style="font-size:13.5px;color:#e4e4e7;">${d.note}</div>
+            `;
+          };
+          chartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: state.days.map((d) => d.dia),
+              datasets: [{
+                label: state.kpis[1]?.label || 'Avance',
+                data: state.days.map((d) => d.m2),
+                borderColor: state.accent,
+                backgroundColor: state.accent + '2e',
+                borderWidth: 3, pointRadius: 7, pointBackgroundColor: '#fff', fill: true, tension: 0.3,
+              }],
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              onClick: (_, els) => { if (els.length) showDay(els[0].index); },
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: '#d4d4d8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                y: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+              },
+            },
+          });
+          showDay(state.days.length - 1);
+          return;
+        }
+
+        if (type === 'tracks') {
+          document.getElementById('chart-hint-badge').textContent = 'Toca una barra → ver track';
+          const total = state.tracks.reduce((s, t) => s + t.streams, 0) || 1;
+          const showTrack = (i) => {
+            const t = state.tracks[i];
+            if (!t) return;
+            insp.innerHTML = `
+              <div class="inspector-hint">🔥 PUESTO #${i + 1} DEL CATÁLOGO</div>
+              <div style="font-size:17px;font-weight:700;">${t.title}</div>
+              <div class="kpi-row">
+                <div class="kpi-box"><div class="kpi-lbl">Reproducciones</div><div class="kpi-val" style="color:var(--green);">${fmt(t.streams)}</div></div>
+                <div class="kpi-box"><div class="kpi-lbl">Peso en Catálogo</div><div class="kpi-val">${((t.streams / total) * 100).toFixed(1)}%</div></div>
+              </div>
+              <div class="badge">${t.platform}</div>
+            `;
+          };
+          chartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: state.tracks.map((t) => t.title.length > 24 ? t.title.slice(0, 24) + '…' : t.title),
+              datasets: [{ data: state.tracks.map((t) => t.streams), backgroundColor: state.accent, borderRadius: 6 }],
+            },
+            options: {
+              indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+              onClick: (_, els) => { if (els.length) showTrack(els[0].index); },
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+                y: { ticks: { color: '#f4f4f5' }, grid: { display: false } },
+              },
+            },
+          });
+          showTrack(0);
+          return;
+        }
+
+        if (type === 'platforms') {
+          document.getElementById('chart-hint-badge').textContent = 'Toca una porción → ver % real';
+          const total = state.platforms.reduce((s, p) => s + p.value, 0) || 1;
+          const showPlat = (i) => {
+            const p = state.platforms[i];
+            if (!p) return;
+            insp.innerHTML = `
+              <div class="inspector-hint">🍩 PLATAFORMA: ${p.name.toUpperCase()}</div>
+              <div class="kpi-row">
+                <div class="kpi-box"><div class="kpi-lbl">Total Exacto</div><div class="kpi-val" style="color:${p.color};">${fmt(p.value)}</div></div>
+                <div class="kpi-box"><div class="kpi-lbl">Participación</div><div class="kpi-val">${((p.value / total) * 100).toFixed(1)}%</div></div>
+              </div>
+              <div style="font-size:13px;color:var(--muted);">Usa esta distribución para enfocar tu presupuesto y tandas donde más crece tu audiencia.</div>
+            `;
+          };
+          chartInstance = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+              labels: state.platforms.map((p) => p.name),
+              datasets: [{ data: state.platforms.map((p) => p.value), backgroundColor: state.platforms.map((p) => p.color), borderColor: '#111115', borderWidth: 3 }],
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              onClick: (_, els) => { if (els.length) showPlat(els[0].index); },
+              plugins: { legend: { position: 'bottom', labels: { color: '#e4e4e7', boxWidth: 12, padding: 12 } } },
+            },
+          });
+          showPlat(0);
+        }
+      }
+
+      document.querySelectorAll('#chart-pills .pill-btn').forEach((b) => b.addEventListener('click', () => renderChart(b.dataset.chart)));
+
+      function renderAll() {
+        applyAccent(state.accent || '#e63946');
+        document.getElementById('ui-name').textContent = state.name;
+        document.getElementById('ui-role').textContent = state.role;
+        document.getElementById('ui-handle').textContent = state.handle;
+        const avEl = document.getElementById('ui-avatar');
+        if (state.avatar) avEl.innerHTML = `<img src="${state.avatar}" alt="${state.name}" />`;
+        else avEl.textContent = (state.name || 'OS').slice(0, 2).toUpperCase();
+
+        // KPIs
+        document.getElementById('kpi-main-row').innerHTML = (state.kpis || [])
+          .map((k) => `
+            <div class="kpi-box">
+              <div class="kpi-lbl">${k.label}</div>
+              <div class="kpi-val" style="color:${k.color || '#fff'};">${fmt(k.value)}</div>
+              <div class="kpi-sub">${k.sub || ''}</div>
+            </div>`)
+          .join('');
+
+        // Chart
+        renderChart(activeChart);
+
+        // History
+        const days = state.days || [];
+        if (selectedDay >= days.length) selectedDay = Math.max(0, days.length - 1);
+        document.getElementById('hist-badge').textContent = `${days.length} días registrados`;
+        document.getElementById('day-buttons').innerHTML = days
+          .map((d, i) => `
+            <button class="day-btn ${i === selectedDay ? 'active' : ''}" data-d="${i}">
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;">${d.dia}</div>
+              <div style="font-size:12px;color:var(--green);margin-top:3px;">${fmt(d.m1)} · ${fmt(d.m2)}</div>
+            </button>`)
+          .join('');
+        document.querySelectorAll('.day-btn').forEach((b) => b.addEventListener('click', () => { selectedDay = Number(b.dataset.d); renderAll(); }));
+        const curDay = days[selectedDay];
+        document.getElementById('day-detail-box').innerHTML = curDay ? `
+          <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:16px;">
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;">Detalle de ${curDay.dia}</div>
+            <div class="kpi-row" style="margin-bottom:12px;">
+              <div class="kpi-box"><div class="kpi-lbl">${state.kpis[0]?.label || 'Métrica 1'}</div><div class="kpi-val">${fmt(curDay.m1)}</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">${state.kpis[1]?.label || 'Métrica 2'}</div><div class="kpi-val" style="color:var(--green);">${fmt(curDay.m2)}</div></div>
+            </div>
+            <div style="font-size:14px;color:#e4e4e7;">🚀 ${curDay.note}</div>
+          </div>` : '';
+
+        // Releases & Ideas
+        document.getElementById('rel-count').textContent = `${(state.releases || []).length} en agenda`;
+        document.getElementById('releases-list').innerHTML = (state.releases || [])
+          .map((r, i) => `
+            <div class="row-card">
+              <div><div class="row-title">${r.title}</div><div class="row-sub">📅 ${r.date} · ${r.status}</div></div>
+              <button class="mini-pill" onclick="removeRel(${i})">✕</button>
+            </div>`)
+          .join('');
+
+        document.getElementById('ideas-count').textContent = `${(state.ideas || []).length} guardadas`;
+        document.getElementById('ideas-list').innerHTML = (state.ideas || [])
+          .map((idea, i) => `
+            <div class="row-card">
+              <div><div class="row-title">💡 ${idea}</div></div>
+              <button class="mini-pill" onclick="removeIdea(${i})">✕</button>
+            </div>`)
+          .join('');
+
+        // Presskit
+        document.getElementById('pk-role').textContent = `${state.role} · ${state.city}`;
+        document.getElementById('pk-name').textContent = state.name;
+        document.getElementById('pk-bio').textContent = state.bio;
+        document.getElementById('pk-whatsapp').href = `https://wa.me/${(state.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent('Hola ' + state.name + ', vi tu Studio Presskit y quiero consultar por fechas / colaboración.')}`;
+        document.getElementById('pk-kpis').innerHTML = document.getElementById('kpi-main-row').innerHTML;
+        document.getElementById('pk-tracks').innerHTML = (state.tracks || [])
+          .map((t, i) => `
+            <div class="row-card">
+              <div><div class="row-title">#${i + 1} · ${t.title}</div><div class="row-sub">${t.platform}</div></div>
+              <span class="badge green">${fmt(t.streams)}</span>
+            </div>`)
+          .join('');
+
+        // Editor fields
+        document.getElementById('ed-name').value = state.name || '';
+        document.getElementById('ed-role').value = state.role || '';
+        document.getElementById('ed-handle').value = state.handle || '';
+        document.getElementById('ed-city').value = state.city || '';
+        document.getElementById('ed-wa').value = state.whatsapp || '';
+        document.getElementById('ed-avatar').value = state.avatar || '';
+        document.getElementById('ed-bio').value = state.bio || '';
+        document.querySelectorAll('.swatch').forEach((s) => s.classList.toggle('active', s.dataset.color === state.accent));
+      }
+
+      window.removeRel = (i) => { state.releases.splice(i, 1); saveState(); renderAll(); };
+      window.removeIdea = (i) => { state.ideas.splice(i, 1); saveState(); renderAll(); };
+
+      document.getElementById('btn-add-day').addEventListener('click', () => {
+        const dia = document.getElementById('add-day-label').value.trim();
+        const m1 = Number(document.getElementById('add-day-m1').value || 0);
+        const m2 = Number(document.getElementById('add-day-m2').value || 0);
+        const note = document.getElementById('add-day-note').value.trim() || 'Actualización diaria registrada.';
+        if (!dia) return showToast('Escribe una fecha o etiqueta');
+        state.days.push({ dia, m1, m2, note });
+        selectedDay = state.days.length - 1;
+        saveState(); renderAll();
+        document.getElementById('add-day-label').value = '';
+        document.getElementById('add-day-note').value = '';
+        showToast('Día agregado al historial ✓');
+      });
+
+      document.getElementById('btn-add-rel').addEventListener('click', () => {
+        const title = document.getElementById('new-rel-title').value.trim();
+        const date = document.getElementById('new-rel-date').value.trim() || 'Próximamente';
+        if (!title) return;
+        state.releases.unshift({ title, date, status: 'Planificado' });
+        document.getElementById('new-rel-title').value = '';
+        document.getElementById('new-rel-date').value = '';
+        saveState(); renderAll(); showToast('Lanzamiento agregado ✓');
+      });
+
+      document.getElementById('btn-add-idea').addEventListener('click', () => {
+        const text = document.getElementById('new-idea-text').value.trim();
+        if (!text) return;
+        state.ideas.unshift(text);
+        document.getElementById('new-idea-text').value = '';
+        saveState(); renderAll(); showToast('Idea guardada ✓');
+      });
+
+      document.querySelectorAll('.swatch').forEach((s) => {
+        s.addEventListener('click', () => {
+          state.accent = s.dataset.color;
+          saveState(); renderAll(); showToast('Color aplicado ✓');
+        });
+      });
+
+      document.getElementById('btn-save-profile').addEventListener('click', () => {
+        state.name = document.getElementById('ed-name').value.trim() || state.name;
+        state.role = document.getElementById('ed-role').value.trim() || state.role;
+        state.handle = document.getElementById('ed-handle').value.trim() || state.handle;
+        state.city = document.getElementById('ed-city').value.trim() || state.city;
+        state.whatsapp = document.getElementById('ed-wa').value.trim();
+        state.avatar = document.getElementById('ed-avatar').value.trim();
+        state.bio = document.getElementById('ed-bio').value.trim();
+        saveState(); renderAll(); showToast('Perfil del Studio guardado ✓');
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        state = structuredClone(PRESETS[currentPreset]);
+        saveState(); renderAll(); showToast('Demo restaurada ✓');
+      });
+
+      document.getElementById('btn-copy-pk').addEventListener('click', () => {
+        const txt = `${state.name} (${state.handle}) — ${state.role}\n${state.bio}\n\nCifras reales:\n` + state.kpis.map((k) => `• ${k.label}: ${fmt(k.value)}`).join('\n');
+        navigator.clipboard?.writeText(txt);
+        showToast('Resumen Presskit copiado ✓');
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${(state.name || 'studio').toLowerCase().replace(/\s+/g, '-')}-backup.json`;
+        a.click();
+        showToast('Respaldo JSON descargado ✓');
+      });
+
+      renderAll();
+    </script>
+  </body>
+</html>
